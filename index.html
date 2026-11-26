@@ -16,9 +16,6 @@
 <meta name="twitter:card" content="summary_large_image" />
 
 <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -47,6 +44,8 @@
     background:var(--cream);
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:break-word;
   }
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
@@ -127,6 +126,13 @@
   .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px}
   .stat .v{font-size:24px;font-weight:800;letter-spacing:-0.02em;color:var(--coral-700)}
   .stat .l{font-size:12px;color:var(--ink-3);margin-top:4px}
+  /* narrow phones: keep each stat heading on one line */
+  @media(max-width:420px){
+    .hero-stats{gap:10px}
+    .stat{padding:14px 10px}
+    .stat .v{font-size:19px}
+    .stat .l{font-size:11px}
+  }
 
   /* SECTION BASE */
   section{padding:88px 0}
@@ -442,11 +448,87 @@
     .float-cta{left:16px;right:16px;bottom:16px;flex-direction:row;justify-content:center}
     .float-btn{flex:1;justify-content:center;padding:12px 14px;font-size:13px}
   }
+  /* single floating button stays compact instead of stretching full width */
+  @media(max-width:560px){
+    .float-cta{left:auto;right:16px;bottom:calc(16px + env(safe-area-inset-bottom, 0px))}
+    .float-btn{flex:0 0 auto}
+  }
 
   /* fade-in */
   .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease, transform .7s ease}
   .reveal.in{opacity:1;transform:none}
 </style>
+<link rel="canonical" href="https://whereismynim.com/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://whereismynim.com/#organization",
+      "name": "내 님은 어디에",
+      "alternateName": ["내님은 어디에", "whereismynim"],
+      "legalName": "사이다커넥트",
+      "taxID": "779-14-02663",
+      "url": "https://whereismynim.com/",
+      "description": "신청만 하면 다 알아서 해주는 소개팅. 사진 없이 성향으로 만나요. 식당 예약, 일정 조율, 정산까지 주인장이 직접 챙겨드려요.",
+      "founder": { "@type": "Person", "name": "석승욱" },
+      "sameAs": ["https://instagram.com/where_is_my_nim"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "http://pf.kakao.com/_WcxoYn/chat",
+        "availableLanguage": "Korean"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://whereismynim.com/#website",
+      "url": "https://whereismynim.com/",
+      "name": "내 님은 어디에",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://whereismynim.com/#organization" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://whereismynim.com/#service",
+      "name": "내 님은 어디에 1:1 소개팅 주선",
+      "serviceType": "1:1 소개팅 주선",
+      "description": "사진 없이 성향으로 만나는 1:1 소개팅. 식당 예약, 일정 조율, 정산까지 주인장이 직접 챙깁니다.",
+      "url": "https://whereismynim.com/",
+      "provider": { "@id": "https://whereismynim.com/#organization" },
+      "areaServed": { "@type": "Country", "name": "대한민국" },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "소개팅 신청하기",
+        "target": "https://naver.me/FiohMXZK"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "소개팅 이용권",
+        "itemListElement": [
+          { "@type": "Offer", "name": "기본 매칭 1회 - 남성", "price": 80000, "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "priceValidUntil": "2026-11-30",
+            "priceSpecification": { "@type": "UnitPriceSpecification", "priceType": "https://schema.org/ListPrice", "price": 100000, "priceCurrency": "KRW" } },
+          { "@type": "Offer", "name": "기본 매칭 1회 - 여성", "price": 50000, "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "priceValidUntil": "2026-11-30",
+            "priceSpecification": { "@type": "UnitPriceSpecification", "priceType": "https://schema.org/ListPrice", "price": 60000, "priceCurrency": "KRW" } },
+          { "@type": "Offer", "name": "기본 매칭 3회 - 남성", "price": 180000, "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "priceValidUntil": "2026-11-30",
+            "priceSpecification": { "@type": "UnitPriceSpecification", "priceType": "https://schema.org/ListPrice", "price": 210000, "priceCurrency": "KRW" } },
+          { "@type": "Offer", "name": "기본 매칭 3회 - 여성", "price": 120000, "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "priceValidUntil": "2026-11-30",
+            "priceSpecification": { "@type": "UnitPriceSpecification", "priceType": "https://schema.org/ListPrice", "price": 180000, "priceCurrency": "KRW" } },
+          { "@type": "Offer", "name": "기본 매칭 5회 - 남성", "price": 250000, "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "priceValidUntil": "2026-11-30",
+            "priceSpecification": { "@type": "UnitPriceSpecification", "priceType": "https://schema.org/ListPrice", "price": 400000, "priceCurrency": "KRW" } },
+          { "@type": "Offer", "name": "기본 매칭 5회 - 여성", "price": 180000, "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "priceValidUntil": "2026-11-30",
+            "priceSpecification": { "@type": "UnitPriceSpecification", "priceType": "https://schema.org/ListPrice", "price": 200000, "priceCurrency": "KRW" } },
+          { "@type": "Offer", "name": "친구랑 할인 (2인) - 남성", "price": 140000, "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "priceValidUntil": "2026-11-30",
+            "priceSpecification": { "@type": "UnitPriceSpecification", "priceType": "https://schema.org/ListPrice", "price": 200000, "priceCurrency": "KRW" } },
+          { "@type": "Offer", "name": "친구랑 할인 (2인) - 여성", "price": 80000, "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "priceValidUntil": "2026-11-30",
+            "priceSpecification": { "@type": "UnitPriceSpecification", "priceType": "https://schema.org/ListPrice", "price": 120000, "priceCurrency": "KRW" } }
+        ]
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -471,7 +553,7 @@
   <div class="container">
     <span class="badge"><span class="pulse"></span> 진지하게 연애를 시작하려는 분들을 위한 서비스</span>
     <h1>신청만 하면<br/><span class="accent">다 알아서 해주는 소개팅</span></h1>
-    <p class="lead">사진 대신, 성향으로 만나요. 외모를 안 보는 건 아니에요. 주인장이 두 분의 분위기까지 살펴서 어울리는 분으로 직접 매칭해드립니다. 식당 예약, 시간 조율, 정산까지 도와드려요. 신청 한 번이면 끝나요.</p>
+    <p class="lead">사진 대신, 성향으로 만나요. 외모를 안 보는 건 아니에요. 주인장이 두 분의 분위기까지 살펴서 어울리는 분으로 직접 매칭해드립니다. 식당 예약, 시간 조율, 정산까지 도와드려요. 신청 한 번이면 끝나요. 전국 어디서나 신청하실 수 있어요.</p>
     <div class="hero-ctas">
       <a href="https://naver.me/FiohMXZK" target="_blank" rel="noopener" class="btn btn-primary">💌 지금 바로 신청하기</a>
       <a href="#features" class="btn btn-secondary">자세히 알아보기 →</a>
@@ -673,7 +755,7 @@
     <div class="section-head reveal">
       <div class="eyebrow">💰 요금제 안내</div>
       <h2>합리적인 가격으로 진심 어린 만남을 경험하세요</h2>
-      <p class="event-note">🍂 11월 늦가을 이벤트 할인가로 진행하고 있어요</p>
+      <p class="event-note">🍂 11월 늦가을 이벤트 — 11월 30일까지 할인가로 진행해요</p>
     </div>
     <div class="pricing-grid">
       <div class="price-card reveal">
@@ -860,7 +942,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <div>© 2025 내 님은 어디에. All rights reserved.</div>
+      <div>© 2026 내 님은 어디에. All rights reserved.</div>
       <div>이 서비스는 매칭 외 목적으로 정보를 보관·이용하지 않습니다.</div>
     </div>
     <div class="biz-info">
@@ -882,5 +964,8 @@
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 
+<div class="float-cta">
+  <a class="float-btn" href="http://pf.kakao.com/_WcxoYn/chat" target="_blank" rel="noopener" aria-label="카카오톡으로 문의하기">💬 카톡 문의</a>
+</div>
 </body>
 </html>
